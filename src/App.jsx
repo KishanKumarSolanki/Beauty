@@ -6,11 +6,6 @@ import { HairstyleSyllabusSection } from './components/HairstyleSyllabusSection'
 import { OtherBenefitsSection } from './components/OtherBenefitsSection'
 import { TestimonialsSection } from './components/TestimonialsSection'
 import { BookYourSeatSection } from './components/BookYourSeatSection'
-// import { LearningSection } from './components/LearningSection'
-// import { CoursesSection } from './components/CoursesSection'
-// import { BrochureSection } from './components/BrochureSection'
-// import { AboutSection } from './components/AboutSection'
-// import { FooterSection } from './components/FooterSection'
 import { FloatingContact } from './components/FloatingContact'
 
 function App() {
@@ -25,11 +20,7 @@ function App() {
         <OtherBenefitsSection />
         <TestimonialsSection />
         <BookYourSeatSection />
-        {/* <LearningSection /> */}
-        {/* <CoursesSection /> */}
-        {/* <BrochureSection /> */}
-        {/* <AboutSection /> */}
-        {/* <FooterSection /> */}
+
       </main>
       <FloatingContact />
     </>
