@@ -16,15 +16,15 @@ export function HeroSection() {
         <p className="mx-auto mt-0 mb-7 max-w-[550px] font-['Playfair_Display',Georgia,serif] text-[18px] leading-[1.65] text-[#5b1637] sm:mx-0 sm:text-[20px]">
           Become a professional makeup artist with expert training and practical experience.
         </p>
-        <div className="flex flex-wrap justify-center gap-4 sm:justify-start">
+        <div className="flex flex-nowrap justify-center gap-2.5 sm:flex-wrap sm:justify-start sm:gap-4">
           <a
-            className="inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-[30px] bg-[linear-gradient(110deg,#b31363,#720b43)] px-[26px] text-[16px] font-bold text-white no-underline shadow-[0_10px_22px_#770b4330] transition-colors hover:bg-[#4c072b] hover:bg-none"
+            className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-[30px] bg-[linear-gradient(110deg,#b31363,#720b43)] px-4 text-[13.5px] font-bold whitespace-nowrap text-white no-underline shadow-[0_10px_22px_#770b4330] transition-colors hover:bg-[#4c072b] hover:bg-none sm:min-h-[54px] sm:gap-2.5 sm:px-[26px] sm:text-[16px]"
             href="https://wa.me/918104726039"
           >
             Enquire now <span aria-hidden="true">→</span>
           </a>
           <a
-            className="inline-flex min-h-[54px] items-center justify-center rounded-[30px] border border-[#d9b44a] bg-white px-[26px] text-[16px] font-medium text-[#780d45] no-underline transition-colors hover:bg-[#fff7e8]"
+            className="inline-flex min-h-[46px] items-center justify-center rounded-[30px] border border-[#d9b44a] bg-white px-4 text-[13.5px] font-medium whitespace-nowrap text-[#780d45] no-underline transition-colors hover:bg-[#fff7e8] sm:min-h-[54px] sm:px-[26px] sm:text-[16px]"
             href="#diploma-details"
           >
             Explore our courses
