@@ -26,6 +26,25 @@ export function BookYourSeatSection() {
             <p className="m-0 text-[14.5px] leading-relaxed text-[#f6d9e5] sm:text-[15.5px]">
               Limited seats per batch at our Vashi, Navi Mumbai studio. Reach out directly on call, WhatsApp or Instagram.
             </p>
+            <div className="mt-4 inline-flex items-start gap-2.5 rounded-[16px] border border-[#d9b44a]/45 bg-white/10 px-4 py-3 text-left text-[#fff9fb] sm:mt-5">
+              <svg className="mt-0.5 h-5 w-5 shrink-0 text-[#f7e6ad]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinejoin="round"
+                />
+                <circle cx="12" cy="9.5" r="2.5" stroke="currentColor" strokeWidth="1.8" />
+              </svg>
+              <div>
+                <p className="m-0 mb-0.5 text-[11px] font-bold tracking-[0.1em] text-[#f7e6ad] uppercase">
+                  Studio Address
+                </p>
+                <p className="m-0 text-[13.5px] leading-snug text-[#fff9fb] sm:text-[14.5px]">
+                  102, A Wing, BSEL Tech Park, Sector 30A, near Vashi Railway Station, Vashi, Navi Mumbai 400703
+                </p>
+              </div>
+            </div>
           </div>
 
           <div className="rounded-[20px] border border-[#d9b44a] bg-[#fff9fb] p-4 shadow-[0_12px_28px_rgba(53,19,36,0.18)] sm:rounded-[24px] sm:p-6 lg:col-span-6">

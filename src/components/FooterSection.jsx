@@ -25,7 +25,7 @@ export function FooterSection() {
         </a>
       </div>
       <p className="mt-1.5 mb-0 border-t border-[#9b1259] pt-5 text-[14px] text-[#f6c4d8] sm:col-span-full">
-        BSEL Tech Park, Vashi, Navi Mumbai, Maharashtra
+        102, A Wing, BSEL Tech Park, Sector 30A, near Vashi Railway Station, Vashi, Navi Mumbai 400703
       </p>
     </footer>
   )

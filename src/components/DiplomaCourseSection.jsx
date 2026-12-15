@@ -1,13 +1,12 @@
-const diplomaLooks = [
-  { src: '/images/diploma-look-1.jpg', alt: 'Pastel bridal makeup and jewellery look', label: 'Bridal Glam' },
-  { src: '/images/diploma-look-2.jpg', alt: 'South Indian bridal makeup and traditional hairstyle', label: 'South Indian' },
-  { src: '/images/diploma-look-3.jpg', alt: 'Soft glam bridal makeup and open waves hairstyle', label: 'Soft Reception' },
-  { src: '/images/diploma-look-4.jpg', alt: 'Classic Indian bridal makeup and braided hair', label: 'Royal Bridal' },
-]
-
 const diplomaHighlights = [
   { icon: 'calendar', label: 'Course Duration', value: '35 DAYS', note: 'Intensive hands-on batch' },
   { icon: 'clock', label: 'Monday to Saturday', value: '12PM To 5PM', note: 'Daily live studio training' },
+]
+
+const feeInstallments = [
+  { label: 'Seat booking', amount: '₹5,000' },
+  { label: '1st day of class', amount: '₹20,000' },
+  { label: 'After 15 days', amount: '₹20,000' },
 ]
 
 function DiplomaIcon({ type }) {
@@ -54,7 +53,7 @@ export function DiplomaCourseSection() {
             />
           </div>
 
-          <div className="mb-5 grid grid-cols-1 items-stretch gap-3.5 sm:mb-7 sm:gap-5 md:grid-cols-12">
+          <div className="grid grid-cols-1 items-stretch gap-3.5 sm:gap-5 md:grid-cols-12">
             <article
               className="flex flex-col items-center justify-center gap-3 rounded-[22px] border-[1.5px] border-[#d9b44a] bg-gradient-to-br from-[#770b43] to-[#4c072b] p-5 text-center text-[#fff9fb] shadow-[0_16px_36px_rgba(75,8,43,0.22)] sm:rounded-[26px] sm:p-7 md:col-span-6"
               aria-label="Course fees 45,000 rupees, reduced from 60,000 rupees"
@@ -78,6 +77,20 @@ export function DiplomaCourseSection() {
               <p className="m-0 inline-flex items-center gap-2 rounded-full border border-[#d9b44a]/65 bg-white/15 px-4 py-1.5 text-[12.5px] font-semibold tracking-wide text-[#fff7df] sm:text-[13.5px]">
                 <span aria-hidden="true">✦</span> Two Installments Available
               </p>
+
+              <div className="w-full max-w-[360px] rounded-[16px] border border-[#d9b44a]/45 bg-white/10 p-3 text-left sm:p-3.5">
+                <ul className="m-0 grid list-none gap-2 p-0">
+                  {feeInstallments.map((step) => (
+                    <li
+                      key={step.label}
+                      className="flex items-center justify-between gap-3 border-b border-white/10 pb-1.5 text-[12.5px] last:border-b-0 last:pb-0 sm:text-[13.5px]"
+                    >
+                      <span className="text-[#f6d9e5]">{step.label}</span>
+                      <strong className="shrink-0 font-bold text-[#f7e6ad]">{step.amount}</strong>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </article>
 
             <div className="grid gap-3 sm:gap-4 md:col-span-6">
@@ -101,25 +114,6 @@ export function DiplomaCourseSection() {
                 </article>
               ))}
             </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3.5">
-            {diplomaLooks.map((look) => (
-              <figure
-                key={look.src}
-                className="group relative m-0 overflow-hidden rounded-[18px] border border-[#e8c99f] bg-[#4b082b] shadow-[0_10px_24px_rgba(119,11,67,0.12)] sm:rounded-[20px]"
-              >
-                <img
-                  src={look.src}
-                  alt={look.alt}
-                  loading="lazy"
-                  className="aspect-[3/3.8] w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                />
-                <figcaption className="absolute right-2 bottom-2 left-2 rounded-full bg-[#351324]/80 px-2.5 py-1 text-center text-[11px] font-semibold tracking-wide text-[#fff9fb] backdrop-blur-xs">
-                  {look.label}
-                </figcaption>
-              </figure>
-            ))}
           </div>
         </div>
       </div>

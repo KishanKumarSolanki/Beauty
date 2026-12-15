@@ -15,13 +15,6 @@ const importantTopics = [
   'And Many More',
 ]
 
-const topicPhotos = [
-  { src: '/images/topic-1.jpg', alt: 'Social media marketing workspace on laptop', tag: 'Social Media' },
-  { src: '/images/topic-2.jpg', alt: 'Makeup artist applying makeup on model in class', tag: 'Makeup Demo' },
-  { src: '/images/topic-3.jpg', alt: 'Studio photography and portfolio shoot setup', tag: 'Portfolio Shoot' },
-  { src: '/images/topic-4.jpg', alt: 'Hands-on bridal hairstyling practice', tag: 'Hairstyling' },
-]
-
 export function ImportantTopicsSection() {
   return (
     <section
@@ -41,8 +34,7 @@ export function ImportantTopicsSection() {
           subtitle="Master complete artistry alongside social media, marketing, shoots and business skills."
         />
 
-        <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12 lg:gap-6">
-          <ol className="m-0 grid list-none grid-cols-2 gap-2.5 p-0 sm:gap-3 lg:col-span-7">
+        <ol className="m-0 grid list-none grid-cols-2 gap-2.5 p-0 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 lg:gap-3.5">
             {importantTopics.map((topic, index) => {
               const isLast = index === importantTopics.length - 1
               return (
@@ -70,28 +62,6 @@ export function ImportantTopicsSection() {
               )
             })}
           </ol>
-
-          <div className="flex rounded-[24px] border border-[#e8c99f] bg-gradient-to-br from-[#fdf1f6] to-[#fff8fb] p-3 shadow-[0_14px_34px_rgba(119,11,67,0.08)] sm:rounded-[28px] sm:p-3.5 lg:col-span-5">
-            <div className="grid w-full grid-cols-2 gap-2 sm:gap-2.5">
-              {topicPhotos.map((photo) => (
-                <figure
-                  key={photo.src}
-                  className="group relative m-0 overflow-hidden rounded-[14px] border border-[#f1d5ca] sm:rounded-[18px]"
-                >
-                  <img
-                    src={photo.src}
-                    alt={photo.alt}
-                    loading="lazy"
-                    className="aspect-[16/11] h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                  <figcaption className="absolute bottom-2 left-2 rounded-full bg-[#4b082b]/85 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#fff7df] backdrop-blur-xs sm:text-[11px]">
-                    {photo.tag}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   )

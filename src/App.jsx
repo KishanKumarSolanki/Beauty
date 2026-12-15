@@ -2,7 +2,6 @@ import { HeroSection } from './components/HeroSection'
 import { DiplomaCourseSection } from './components/DiplomaCourseSection'
 import { ImportantTopicsSection } from './components/ImportantTopicsSection'
 import { MakeupSyllabusSection } from './components/MakeupSyllabusSection'
-import { MakeupAdvancedSyllabusSection } from './components/MakeupAdvancedSyllabusSection'
 import { HairstyleSyllabusSection } from './components/HairstyleSyllabusSection'
 import { OtherBenefitsSection } from './components/OtherBenefitsSection'
 import { TestimonialsSection } from './components/TestimonialsSection'
@@ -22,7 +21,6 @@ function App() {
         <DiplomaCourseSection />
         <ImportantTopicsSection />
         <MakeupSyllabusSection />
-        <MakeupAdvancedSyllabusSection />
         <HairstyleSyllabusSection />
         <OtherBenefitsSection />
         <TestimonialsSection />

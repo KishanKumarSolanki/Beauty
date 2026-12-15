@@ -34,14 +34,6 @@ const hairstyleCreationsItems = [
   'Sleek Look Hairstyle',
 ]
 
-const hairstylePhotos = [
-  { src: '/images/hairstyle-1.jpg', alt: 'Textured bridal bun hairstyle with floral pins' },
-  { src: '/images/hairstyle-2.jpg', alt: 'Side-swept curly reception hairstyle' },
-  { src: '/images/hairstyle-3.jpg', alt: 'Half-up open curls hairstyle with butterfly accessories' },
-  { src: '/images/hairstyle-4.jpg', alt: 'Messy bridal bun with fresh floral detailing' },
-  { src: '/images/hairstyle-5.jpg', alt: 'Long mermaid braid bridal hairstyle' },
-]
-
 export function HairstyleSyllabusSection() {
   return (
     <section
@@ -55,7 +47,7 @@ export function HairstyleSyllabusSection() {
 
       <div className="relative z-10 mx-auto max-w-[1120px]">
         <ShowcaseHeader
-          eyebrow="Module 03 • Hair Artistry"
+          eyebrow="Module 02 • Hair Artistry"
           title="Hairstyle"
           accent="Syllabus"
           subtitle="From foundational hair prep, tools and extensions to signature bridal buns and Indo-Western styles."
@@ -75,28 +67,6 @@ export function HairstyleSyllabusSection() {
             variant="blush"
             twoColumns
           />
-        </div>
-
-        <div className="mt-5 grid grid-cols-6 gap-2 sm:mt-6 sm:gap-3 lg:grid-cols-5">
-          {hairstylePhotos.map((photo, index) => (
-            <div
-              key={photo.src}
-              className={`group overflow-hidden border border-[#e8c99f] bg-white shadow-[0_10px_22px_rgba(119,11,67,0.1)] ${
-                index < 3
-                  ? 'col-span-2 rounded-[14px] lg:col-span-1 lg:rounded-[20px]'
-                  : 'col-span-3 rounded-[16px] lg:col-span-1 lg:rounded-[20px]'
-              }`}
-            >
-              <img
-                src={photo.src}
-                alt={photo.alt}
-                loading="lazy"
-                className={`w-full object-cover object-top transition-transform duration-300 group-hover:scale-105 ${
-                  index < 3 ? 'aspect-[3/3.5]' : 'aspect-[4/3.4] lg:aspect-[3/3.5]'
-                }`}
-              />
-            </div>
-          ))}
         </div>
       </div>
     </section>

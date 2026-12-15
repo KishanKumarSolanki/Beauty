@@ -10,12 +10,6 @@ const benefitItems = [
   { text: 'Portfolio Shoot', note: 'Professional final look showcase' },
 ]
 
-const benefitPhotos = [
-  { src: '/images/benefit-1.jpg', alt: 'Professional makeup brushes and practice products kit' },
-  { src: '/images/benefit-2.jpg', alt: 'Beauty business management and career growth session' },
-  { src: '/images/benefit-3.jpg', alt: 'Hands-on bridal lip and eye makeup practice' },
-]
-
 export function OtherBenefitsSection() {
   return (
     <section
@@ -55,26 +49,6 @@ export function OtherBenefitsSection() {
                 </p>
               </div>
             </article>
-          ))}
-        </div>
-
-        <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-6 sm:grid-cols-3 sm:gap-4">
-          {benefitPhotos.map((photo, index) => (
-            <div
-              key={photo.src}
-              className={`group overflow-hidden rounded-[16px] border border-[#e8c99f] bg-white shadow-[0_10px_24px_rgba(119,11,67,0.1)] sm:rounded-[22px] ${
-                index === 2 ? 'col-span-2 sm:col-span-1' : ''
-              }`}
-            >
-              <img
-                src={photo.src}
-                alt={photo.alt}
-                loading="lazy"
-                className={`w-full object-cover transition-transform duration-300 group-hover:scale-105 ${
-                  index === 2 ? 'aspect-[16/9] sm:aspect-[4/3]' : 'aspect-[4/3]'
-                }`}
-              />
-            </div>
           ))}
         </div>
       </div>

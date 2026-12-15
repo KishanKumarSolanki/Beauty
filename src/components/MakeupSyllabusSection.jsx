@@ -42,10 +42,44 @@ const demonstrationItems = [
   'Western Look or Party Look',
 ]
 
-const syllabusLooks = [
-  { src: '/images/syllabus-1-1.jpg', alt: 'Traditional bridal makeup with matha patti jewellery' },
-  { src: '/images/syllabus-1-2.jpg', alt: 'Glam pink eye makeup and Indian bridal look' },
-  { src: '/images/syllabus-1-3.jpg', alt: 'Modern reception glam makeup and sleek bun' },
+const skinDemoItems = [
+  'Vitiligo Skin',
+  'Matured Skin',
+  'Problematic Skin',
+  'Dusky or Dark Skin',
+  'Open Pores Skin',
+  'High Pigmentation Skin & Many More',
+]
+
+const linerItems = [
+  'Foxy Liner',
+  'Thick Liner',
+  'Wing Liner',
+  'Double Wing Liner',
+  'Cat Eye Liner',
+]
+
+const internationalDemoItems = [
+  'Airbrush Makeup',
+  'Brazilian Makeup',
+  'Dewy Makeup',
+]
+
+const eyeMakeupItems = [
+  'Single Eyeshadow',
+  'Double Eyeshadow',
+  'Triple Eyeshadow',
+  'Vertical & Horizontal Eyeshadow',
+  'Glittery Eyeshadow',
+  'Full Cut Crease Eyeshadow',
+  'Half Cut Crease Eyeshadow',
+  'How to Apply Eye Base',
+  'Brazilian Eyeshadow',
+  'Halo Eye Eyeshadow',
+  'Matte Eyeshadow',
+  'Smokey Eyeshadow',
+  'Smokey Glittery Eyeshadow',
+  'Sunset Eyeshadow',
 ]
 
 export function MakeupSyllabusSection() {
@@ -93,20 +127,39 @@ export function MakeupSyllabusSection() {
           </div>
         </div>
 
-        <div className="mt-5 grid grid-cols-3 gap-2 sm:mt-6 sm:gap-4">
-          {syllabusLooks.map((look) => (
-            <div
-              key={look.src}
-              className="group overflow-hidden rounded-[14px] border border-[#e8c99f] bg-white shadow-[0_10px_24px_rgba(119,11,67,0.1)] sm:rounded-[22px]"
-            >
-              <img
-                src={look.src}
-                alt={look.alt}
-                loading="lazy"
-                className="aspect-[4/4.2] w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-              />
-            </div>
-          ))}
+        <div className="mt-4 grid grid-cols-1 items-start gap-4 sm:mt-5 sm:gap-5 lg:grid-cols-2">
+          <div className="grid gap-4 sm:gap-5">
+            <SyllabusModuleCard
+              badge="04"
+              title="Different Types of Skin Demo in Class"
+              items={skinDemoItems}
+              variant="blush"
+            />
+            <SyllabusModuleCard
+              badge="05"
+              title="Liner Application"
+              items={linerItems}
+              variant="light"
+              pillItems
+            />
+          </div>
+
+          <div className="grid gap-4 sm:gap-5">
+            <SyllabusModuleCard
+              badge="06"
+              title="Eye Makeup Demo"
+              items={eyeMakeupItems}
+              variant="light"
+              twoColumns
+            />
+            <SyllabusModuleCard
+              badge="★"
+              title="PMS Special International Makeup's Demo"
+              items={internationalDemoItems}
+              variant="featured"
+              pillItems
+            />
+          </div>
         </div>
       </div>
     </section>
