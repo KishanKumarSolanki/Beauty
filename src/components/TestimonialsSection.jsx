@@ -43,6 +43,48 @@ const googleReviews = [
     width: 620,
     height: 394,
   },
+  {
+    src: '/images/reviews/review-8-sangeeta.png',
+    alt: '5-star Google review by Sangeeta Vishwakarma praising Pragati Ma’am and her staff',
+    width: 690,
+    height: 188,
+  },
+  {
+    src: '/images/reviews/review-9-meghna.png',
+    alt: '5-star Google review by Meghna Kulaye sharing her certified masterclass experience',
+    width: 690,
+    height: 202,
+  },
+  {
+    src: '/images/reviews/review-10-sayli.png',
+    alt: '5-star Google review by Sayli Mohite highlighting hands-on practice and confidence building',
+    width: 690,
+    height: 184,
+  },
+  {
+    src: '/images/reviews/review-11-poorva.png',
+    alt: '5-star Google review by Poorva Pawar about achieving her dream and learning techniques',
+    width: 690,
+    height: 202,
+  },
+  {
+    src: '/images/reviews/review-12-saleha.png',
+    alt: '5-star Google review by Saleha appreciating the supportive faculty and professional training',
+    width: 690,
+    height: 184,
+  },
+  {
+    src: '/images/reviews/review-13-shrushti.png',
+    alt: '5-star Google review by Shrushti Darde praising personal attention in makeup and hairstyle classes',
+    width: 690,
+    height: 184,
+  },
+  {
+    src: '/images/reviews/review-14-tejasvini.png',
+    alt: '5-star Google review by Tejasvini Zalte sharing her great diploma experience',
+    width: 690,
+    height: 168,
+  },
 ]
 
 export function TestimonialsSection() {
@@ -202,19 +244,19 @@ export function TestimonialsSection() {
           ))}
         </div>
 
-        <div className="mt-4 flex items-center justify-center gap-3 sm:mt-5">
+        <div className="mt-4 flex items-center justify-center gap-2.5 sm:mt-5 sm:gap-3">
           <button
             type="button"
             onClick={() => stepCarousel(-1)}
             aria-label="Previous review"
-            className="grid h-9 w-9 cursor-pointer place-items-center rounded-full border border-[#d9b44a] bg-white text-[#58082f] shadow-[0_4px_12px_rgba(75,8,43,0.1)] transition-colors hover:bg-[#58082f] hover:text-[#fff7df]"
+            className="grid h-8.5 w-8.5 shrink-0 cursor-pointer place-items-center rounded-full border border-[#d9b44a] bg-white text-[#58082f] shadow-[0_4px_12px_rgba(75,8,43,0.1)] transition-colors hover:bg-[#58082f] hover:text-[#fff7df] sm:h-9 sm:w-9"
           >
             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M15 6l-6 6 6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </button>
 
-          <div className="flex items-center gap-1.5" role="tablist" aria-label="Choose a review slide">
+          <div className="flex flex-wrap items-center justify-center gap-1 sm:gap-1.5" role="tablist" aria-label="Choose a review slide">
             {googleReviews.map((review, index) => {
               const isActive = index === activeIndex
               return (
@@ -225,8 +267,8 @@ export function TestimonialsSection() {
                   aria-selected={isActive}
                   aria-label={`Show review ${index + 1}`}
                   onClick={() => scrollToIndex(index)}
-                  className={`h-2.5 cursor-pointer rounded-full border-0 transition-all duration-200 ${
-                    isActive ? 'w-6 bg-[#770b43]' : 'w-2.5 bg-[#d9b44a]/60 hover:bg-[#a9135d]/70'
+                  className={`h-2 cursor-pointer rounded-full border-0 transition-all duration-200 sm:h-2.5 ${
+                    isActive ? 'w-5 bg-[#770b43] sm:w-6' : 'w-2 bg-[#d9b44a]/60 hover:bg-[#a9135d]/70 sm:w-2.5'
                   }`}
                 />
               )
@@ -237,7 +279,7 @@ export function TestimonialsSection() {
             type="button"
             onClick={() => stepCarousel(1)}
             aria-label="Next review"
-            className="grid h-9 w-9 cursor-pointer place-items-center rounded-full border border-[#d9b44a] bg-white text-[#58082f] shadow-[0_4px_12px_rgba(75,8,43,0.1)] transition-colors hover:bg-[#58082f] hover:text-[#fff7df]"
+            className="grid h-8.5 w-8.5 shrink-0 cursor-pointer place-items-center rounded-full border border-[#d9b44a] bg-white text-[#58082f] shadow-[0_4px_12px_rgba(75,8,43,0.1)] transition-colors hover:bg-[#58082f] hover:text-[#fff7df] sm:h-9 sm:w-9"
           >
             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />

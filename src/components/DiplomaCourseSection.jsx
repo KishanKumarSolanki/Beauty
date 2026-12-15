@@ -18,6 +18,19 @@ function DiplomaIcon({ type }) {
       </svg>
     )
   }
+  if (type === 'pin') {
+    return (
+      <svg className="h-5 w-5 sm:h-6 sm:w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+        <circle cx="12" cy="9.5" r="2.5" stroke="currentColor" strokeWidth="1.8" />
+      </svg>
+    )
+  }
   return (
     <svg className="h-5 w-5 sm:h-6 sm:w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
@@ -32,11 +45,6 @@ export function DiplomaCourseSection() {
       className="relative isolate border-t border-[#f1d5ca] bg-[radial-gradient(ellipse_at_15%_20%,#f8d8e6_0%,transparent_42%),radial-gradient(ellipse_at_85%_80%,#f9e8d8_0%,transparent_40%),linear-gradient(180deg,#fdf1f6_0%,#fff7fa_100%)] px-3.5 py-12 sm:px-6 sm:py-16 lg:py-20"
       id="diploma-details"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-3 rounded-[28px] border border-[#e8c99f]/70 sm:inset-4"
-      />
-
       <div className="relative z-10 mx-auto max-w-[1120px]">
         <div className="rounded-[26px] border border-[#e8c99f] bg-gradient-to-br from-[#fffdfb] via-[#fff9fb] to-[#fdf1f6] p-4 shadow-[0_22px_50px_rgba(119,11,67,0.1)] sm:rounded-[32px] sm:p-8 lg:p-10">
           <div className="mb-5 text-center sm:mb-8">
@@ -115,6 +123,20 @@ export function DiplomaCourseSection() {
               ))}
             </div>
           </div>
+
+          <article className="mt-3.5 flex items-start gap-3.5 rounded-[20px] border border-[#e8c99f] bg-gradient-to-br from-[#fffdfb] to-[#fdf1f6] p-4 shadow-[0_8px_22px_rgba(119,11,67,0.06)] sm:mt-5 sm:items-center sm:gap-4 sm:rounded-[22px] sm:p-5">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[14px] border border-[#d9b44a] bg-[#58082f] text-[#f7e6ad] sm:h-12 sm:w-12 sm:rounded-2xl">
+              <DiplomaIcon type="pin" />
+            </span>
+            <div>
+              <p className="mb-0.5 text-[11px] font-bold tracking-[0.1em] text-[#9b1259] uppercase sm:text-xs">
+                Studio Address
+              </p>
+              <p className="m-0 font-['Playfair_Display',Georgia,serif] text-[15.5px] leading-snug font-bold text-[#4b082b] sm:text-[18px]">
+                102, A Wing, BSEL Tech Park, Sector 30A, near Vashi Railway Station, Vashi, Navi Mumbai 400703
+              </p>
+            </div>
+          </article>
         </div>
       </div>
     </section>

@@ -4,11 +4,6 @@ export function BookYourSeatSection() {
       className="relative isolate border-t border-[#f1d5ca] bg-[radial-gradient(ellipse_at_88%_12%,rgba(249,232,216,0.75)_0%,transparent_45%),radial-gradient(ellipse_at_10%_85%,rgba(248,216,230,0.55)_0%,transparent_42%),linear-gradient(180deg,#fff9fb_0%,#fff6f8_100%)] px-3.5 py-12 sm:px-6 sm:py-16 lg:py-20"
       id="book-seat"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-3 rounded-[28px] border border-[#e8c99f]/70 sm:inset-4"
-      />
-
       <div className="relative z-10 mx-auto max-w-[1120px]">
         <div className="grid grid-cols-1 items-center gap-5 rounded-[26px] border-[1.5px] border-[#d9b44a] bg-gradient-to-br from-[#770b43] to-[#4c072b] p-5 text-center shadow-[0_20px_44px_rgba(75,8,43,0.22)] sm:rounded-[30px] sm:p-8 lg:grid-cols-12 lg:gap-7 lg:text-left">
           <div className="lg:col-span-6">

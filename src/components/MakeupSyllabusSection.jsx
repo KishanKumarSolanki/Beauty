@@ -40,6 +40,7 @@ const demonstrationItems = [
   'Sider Makeup Look',
   'Matured Skin Makeup',
   'Western Look or Party Look',
+  'Airbrush Makeup',
 ]
 
 const skinDemoItems = [
@@ -57,12 +58,6 @@ const linerItems = [
   'Wing Liner',
   'Double Wing Liner',
   'Cat Eye Liner',
-]
-
-const internationalDemoItems = [
-  'Airbrush Makeup',
-  'Brazilian Makeup',
-  'Dewy Makeup',
 ]
 
 const eyeMakeupItems = [
@@ -144,22 +139,13 @@ export function MakeupSyllabusSection() {
             />
           </div>
 
-          <div className="grid gap-4 sm:gap-5">
-            <SyllabusModuleCard
-              badge="06"
-              title="Eye Makeup Demo"
-              items={eyeMakeupItems}
-              variant="light"
-              twoColumns
-            />
-            <SyllabusModuleCard
-              badge="★"
-              title="PMS Special International Makeup's Demo"
-              items={internationalDemoItems}
-              variant="featured"
-              pillItems
-            />
-          </div>
+          <SyllabusModuleCard
+            badge="06"
+            title="Eye Makeup Demo"
+            items={eyeMakeupItems}
+            variant="light"
+            twoColumns
+          />
         </div>
       </div>
     </section>
