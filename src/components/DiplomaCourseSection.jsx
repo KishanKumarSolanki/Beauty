@@ -114,7 +114,7 @@ export function DiplomaCourseSection() {
                     <p className="mb-0.5 text-[11px] font-bold tracking-[0.1em] text-[#9b1259] uppercase sm:text-xs">
                       {item.label}
                     </p>
-                    <p className="mb-0.5 font-['Playfair_Display',Georgia,serif] text-[20px] leading-tight font-bold text-[#4b082b] sm:text-2xl">
+                    <p className="mb-0.5 font-['DM_Sans',Arial,sans-serif] text-[20px] leading-tight font-bold text-[#4b082b] sm:text-2xl">
                       {item.value}
                     </p>
                     <p className="m-0 text-[12.5px] text-[#5b3045] sm:text-[13.5px]">{item.note}</p>

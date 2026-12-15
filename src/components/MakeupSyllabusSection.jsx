@@ -96,56 +96,61 @@ export function MakeupSyllabusSection() {
           subtitle="Deep theory, flawless base science and live bridal look demonstrations in class."
         />
 
-        <div className="grid grid-cols-1 items-start gap-4 sm:gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 items-stretch gap-4 sm:gap-5 lg:grid-cols-2">
           <SyllabusModuleCard
             badge="01"
             title="Makeup Theory"
             items={makeupTheoryItems}
             variant="light"
             twoColumns
+            className="h-full"
           />
-
-          <div className="grid gap-4 sm:gap-5">
-            <SyllabusModuleCard
-              badge="02"
-              title="Foundation Theory"
-              items={foundationTheoryItems}
-              variant="light"
-            />
-            <SyllabusModuleCard
-              badge="03"
-              title="Makeup Demonstration in Class"
-              items={demonstrationItems}
-              variant="blush"
-              pillItems
-            />
-          </div>
+          <SyllabusModuleCard
+            badge="02"
+            title="Foundation Theory"
+            items={foundationTheoryItems}
+            variant="light"
+            className="h-full"
+          />
+          <SyllabusModuleCard
+            badge="03"
+            title="Makeup Demonstration in Class"
+            items={demonstrationItems}
+            variant="blush"
+            pillItems
+            className="h-full"
+          />
+          <SyllabusModuleCard
+            badge="04"
+            title="Different Types of Skin Demo in Class"
+            items={skinDemoItems}
+            variant="blush"
+            className="h-full"
+          />
         </div>
 
-        <div className="mt-4 grid grid-cols-1 items-start gap-4 sm:mt-5 sm:gap-5 lg:grid-cols-2">
-          <div className="grid gap-4 sm:gap-5">
-            <SyllabusModuleCard
-              badge="04"
-              title="Different Types of Skin Demo in Class"
-              items={skinDemoItems}
-              variant="blush"
-            />
+        <div className="mt-4 grid grid-cols-1 items-stretch gap-4 sm:mt-5 sm:gap-5 lg:grid-cols-12">
+          <div className="lg:col-span-4">
             <SyllabusModuleCard
               badge="05"
               title="Liner Application"
               items={linerItems}
               variant="light"
               pillItems
+              className="h-full"
             />
           </div>
 
-          <SyllabusModuleCard
-            badge="06"
-            title="Eye Makeup Demo"
-            items={eyeMakeupItems}
-            variant="light"
-            twoColumns
-          />
+          <div className="lg:col-span-8">
+            <SyllabusModuleCard
+              badge="06"
+              title="Eye Makeup Demo"
+              items={eyeMakeupItems}
+              variant="light"
+              twoColumns
+              className="h-full"
+            />
+          </div>
         </div>
       </div>
     </section>

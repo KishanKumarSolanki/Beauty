@@ -37,6 +37,7 @@ export function SyllabusModuleCard({
   variant = 'light',
   twoColumns = false,
   pillItems = false,
+  className = '',
 }) {
   const cardTone =
     variant === 'featured'
@@ -53,7 +54,7 @@ export function SyllabusModuleCard({
   const headingTone = variant === 'featured' ? 'text-[#fff9fb]' : 'text-[#4b082b]'
 
   return (
-    <article className={`rounded-[22px] p-4 sm:rounded-[26px] sm:p-6 ${cardTone}`}>
+    <article className={`rounded-[22px] p-4 sm:rounded-[26px] sm:p-6 ${cardTone} ${className}`}>
       <div className={`mb-3.5 flex items-center gap-3 border-b pb-3 sm:mb-4 sm:pb-3.5 ${headBorder}`}>
         {badge && (
           <span

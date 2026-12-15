@@ -34,7 +34,7 @@ export function OtherBenefitsSection() {
             <article
               key={item.text}
               className={`flex items-start gap-3.5 rounded-[18px] border border-[#e8c99f] bg-gradient-to-br from-[#fffdfb] to-[#fdf1f6] p-4 shadow-[0_8px_22px_rgba(119,11,67,0.06)] sm:rounded-[22px] sm:p-5 ${
-                index === benefitItems.length - 1 ? 'sm:col-span-2' : ''
+                index === benefitItems.length - 1 ? 'sm:col-span-2 sm:mx-auto sm:w-[calc(50%-7px)]' : ''
               }`}
             >
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[12px] border border-[#d9b44a] bg-[#58082f] font-['Playfair_Display',Georgia,serif] text-sm font-bold text-[#f7e6ad] sm:h-10 sm:w-10">
