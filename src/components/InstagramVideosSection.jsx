@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 const instagramVideos = [
   { type: 'reel', id: 'DflYsmwMMhA' },
@@ -17,9 +17,36 @@ const instagramVideos = [
   { type: 'reel', id: 'DgMPUGTRufO' },
 ]
 
+const INSTAGRAM_EMBED_SCRIPT_SRC = 'https://www.instagram.com/embed.js'
+
 export function InstagramVideosSection() {
   const trackRef = useRef(null)
   const [activeIndex, setActiveIndex] = useState(0)
+  const [isPaused, setIsPaused] = useState(false)
+
+  useEffect(() => {
+    const processEmbeds = () => {
+      window.instgrm?.Embeds?.process()
+    }
+
+    if (window.instgrm?.Embeds) {
+      processEmbeds()
+      return undefined
+    }
+
+    let script = document.querySelector(`script[src="${INSTAGRAM_EMBED_SCRIPT_SRC}"]`)
+    if (!script) {
+      script = document.createElement('script')
+      script.src = INSTAGRAM_EMBED_SCRIPT_SRC
+      script.async = true
+      document.body.appendChild(script)
+    }
+
+    script.addEventListener('load', processEmbeds)
+    return () => {
+      script.removeEventListener('load', processEmbeds)
+    }
+  }, [])
 
   const getScrollTargetForChild = useCallback((track, index) => {
     const child = track.children[index]
@@ -93,9 +120,24 @@ export function InstagramVideosSection() {
     setActiveIndex(closestIndex)
   }
 
+  useEffect(() => {
+    if (isPaused) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+
+    const timer = window.setInterval(() => {
+      const activeEl = document.activeElement
+      if (activeEl?.tagName === 'IFRAME' && trackRef.current?.contains(activeEl)) {
+        return
+      }
+      stepCarousel(1)
+    }, 4000)
+
+    return () => window.clearInterval(timer)
+  }, [isPaused, stepCarousel])
+
   return (
     <section
-      className="relative isolate border-t border-[#f1d5ca] bg-[radial-gradient(ellipse_at_88%_12%,rgba(249,232,216,0.75)_0%,transparent_45%),radial-gradient(ellipse_at_10%_85%,rgba(248,216,230,0.55)_0%,transparent_42%),linear-gradient(180deg,#fff9fb_0%,#fff6f8_100%)] px-3.5 py-12 sm:px-6 sm:py-16 lg:px-[max(48px,calc((100vw-1168px)/2))] lg:py-20"
+      className="relative isolate border-t border-[#f1d5ca] bg-[radial-gradient(ellipse_at_88%_12%,rgba(249,232,216,0.75)_0%,transparent_45%),radial-gradient(ellipse_at_10%_85%,rgba(248,216,230,0.55)_0%,transparent_42%),linear-gradient(180deg,#fff9fb_0%,#fff6f8_100%)] px-2.5 py-12 sm:px-6 sm:py-16 lg:px-[max(48px,calc((100vw-1168px)/2))] lg:py-20"
       id="instagram-videos"
     >
       <div className="relative z-10 mx-auto mb-7 max-w-[760px] text-center sm:mb-9">
@@ -129,28 +171,54 @@ export function InstagramVideosSection() {
         </a>
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1168px]">
+      <div
+        className="relative z-10 mx-auto max-w-[1168px]"
+        aria-roledescription="carousel"
+        aria-label="Instagram studio videos"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onFocus={() => setIsPaused(true)}
+        onBlur={() => setIsPaused(false)}
+        onTouchStart={() => setIsPaused(true)}
+        onTouchEnd={() => setIsPaused(false)}
+      >
         <div
           ref={trackRef}
           onScroll={handleTrackScroll}
-          className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x items-start gap-4 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {instagramVideos.map((item, index) => {
             const postUrl = `https://www.instagram.com/${item.type}/${item.id}/`
-            const embedUrl = `${postUrl}embed/`
             return (
               <article
                 key={item.id}
-                className="flex w-full shrink-0 snap-start flex-col overflow-hidden rounded-[20px] border-[1.5px] border-[#d9b44a] bg-white p-2 shadow-[0_12px_28px_rgba(75,8,43,0.12)] md:w-[calc(50%-8px)] lg:w-[calc((100%-32px)/3)]"
+                className="flex w-full shrink-0 snap-start flex-col overflow-hidden rounded-[20px] border-[1.5px] border-[#d9b44a] bg-white p-1.5 shadow-[0_12px_28px_rgba(75,8,43,0.12)] sm:p-2 md:w-[calc(50%-8px)] lg:w-[calc((100%-32px)/3)]"
               >
-                <iframe
-                  src={embedUrl}
-                  title={`Pragati Makeup Studio Instagram video ${index + 1}`}
-                  loading="lazy"
-                  allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                  allowFullScreen
-                  className="h-[480px] w-full rounded-[14px] border-0 bg-[#fdf1f6] sm:h-[510px]"
-                />
+                <div className="min-h-[480px] w-full overflow-hidden rounded-[14px] bg-[#fdf1f6]">
+                  <blockquote
+                    className="instagram-media"
+                    data-instgrm-permalink={`${postUrl}?utm_source=ig_embed`}
+                    data-instgrm-version="14"
+                    style={{
+                      background: '#FFF',
+                      border: 0,
+                      borderRadius: '14px',
+                      margin: 0,
+                      width: '100%',
+                      minWidth: '100%',
+                      padding: 0,
+                    }}
+                  >
+                    <a
+                      href={postUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex min-h-[480px] items-center justify-center p-6 text-center text-[14px] font-semibold text-[#58082f] no-underline"
+                    >
+                      Loading Instagram Video {index + 1}...
+                    </a>
+                  </blockquote>
+                </div>
                 <a
                   href={postUrl}
                   target="_blank"
