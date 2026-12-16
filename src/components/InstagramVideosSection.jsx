@@ -232,49 +232,6 @@ export function InstagramVideosSection() {
             )
           })}
         </div>
-
-        <div className="mt-4 flex items-center justify-center gap-2.5 sm:mt-5 sm:gap-3">
-          <button
-            type="button"
-            onClick={() => stepCarousel(-1)}
-            aria-label="Previous video"
-            className="grid h-8.5 w-8.5 shrink-0 cursor-pointer place-items-center rounded-full border border-[#d9b44a] bg-white text-[#58082f] shadow-[0_4px_12px_rgba(75,8,43,0.1)] transition-colors hover:bg-[#58082f] hover:text-[#fff7df] sm:h-9 sm:w-9"
-          >
-            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M15 6l-6 6 6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-
-          <div className="flex flex-wrap items-center justify-center gap-1 sm:gap-1.5" role="tablist" aria-label="Choose an Instagram video">
-            {instagramVideos.map((item, index) => {
-              const isActive = index === activeIndex
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-label={`Show video ${index + 1}`}
-                  onClick={() => scrollToIndex(index)}
-                  className={`h-2 cursor-pointer rounded-full border-0 transition-all duration-200 sm:h-2.5 ${
-                    isActive ? 'w-5 bg-[#770b43] sm:w-6' : 'w-2 bg-[#d9b44a]/60 hover:bg-[#a9135d]/70 sm:w-2.5'
-                  }`}
-                />
-              )
-            })}
-          </div>
-
-          <button
-            type="button"
-            onClick={() => stepCarousel(1)}
-            aria-label="Next video"
-            className="grid h-8.5 w-8.5 shrink-0 cursor-pointer place-items-center rounded-full border border-[#d9b44a] bg-white text-[#58082f] shadow-[0_4px_12px_rgba(75,8,43,0.1)] transition-colors hover:bg-[#58082f] hover:text-[#fff7df] sm:h-9 sm:w-9"
-          >
-            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-        </div>
       </div>
     </section>
   )
