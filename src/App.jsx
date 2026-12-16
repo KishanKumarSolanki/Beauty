@@ -5,6 +5,7 @@ import { MakeupSyllabusSection } from './components/MakeupSyllabusSection'
 import { HairstyleSyllabusSection } from './components/HairstyleSyllabusSection'
 import { OtherBenefitsSection } from './components/OtherBenefitsSection'
 import { TestimonialsSection } from './components/TestimonialsSection'
+import { InstagramVideosSection } from './components/InstagramVideosSection'
 import { BookYourSeatSection } from './components/BookYourSeatSection'
 import { FloatingContact } from './components/FloatingContact'
 
@@ -19,6 +20,7 @@ function App() {
         <HairstyleSyllabusSection />
         <OtherBenefitsSection />
         <TestimonialsSection />
+        <InstagramVideosSection />
         <BookYourSeatSection />
 
       </main>
