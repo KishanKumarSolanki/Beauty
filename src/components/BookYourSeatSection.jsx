@@ -1,3 +1,7 @@
+const STUDIO_MAP_LINK = 'https://share.google/W8pjRgHf3sLLSBxbS'
+const STUDIO_MAP_EMBED_URL =
+  'https://maps.google.com/maps?q=Pragati+makeup+studio+Makeup+%26+Hair+Academy,+BSEL+Tech+Park,+Vashi,+Navi+Mumbai+400703&t=&z=16&ie=UTF8&iwloc=&output=embed'
+
 export function BookYourSeatSection() {
   return (
     <section
@@ -5,6 +9,33 @@ export function BookYourSeatSection() {
       id="book-seat"
     >
       <div className="relative z-10 mx-auto max-w-[1120px]">
+        <div className="mb-6 overflow-hidden rounded-[24px] border-[1.5px] border-[#d9b44a] bg-white p-2 shadow-[0_16px_38px_rgba(75,8,43,0.12)] sm:mb-8 sm:rounded-[28px] sm:p-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-2 pt-1 pb-2.5 sm:px-3">
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-[#d9b44a]" aria-hidden="true" />
+              <p className="m-0 text-[12px] font-bold tracking-[0.1em] text-[#58082f] uppercase sm:text-[13px]">
+                Visit Our Studio
+              </p>
+            </div>
+            <a
+              href={STUDIO_MAP_LINK}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#e8c99f] bg-[#fdf1f6] px-3 py-1 text-[12px] font-bold text-[#770b43] no-underline transition-colors hover:bg-[#58082f] hover:text-[#fff7df] sm:text-[13px]"
+            >
+              <span>Open in Google Maps</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <iframe
+            src={STUDIO_MAP_EMBED_URL}
+            title="Pragati makeup studio Makeup & Hair Academy location map"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="block h-[260px] w-full rounded-[16px] border-0 bg-[#fdf1f6] sm:h-[340px] sm:rounded-[20px]"
+          />
+        </div>
+
         <div className="grid grid-cols-1 items-center gap-5 rounded-[26px] border-[1.5px] border-[#d9b44a] bg-gradient-to-br from-[#770b43] to-[#4c072b] p-5 text-center shadow-[0_20px_44px_rgba(75,8,43,0.22)] sm:rounded-[30px] sm:p-8 lg:grid-cols-12 lg:gap-7 lg:text-left">
           <div className="lg:col-span-6">
             <p className="mb-1.5 leading-none">

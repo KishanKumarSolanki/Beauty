@@ -20,17 +20,44 @@ const instagramVideos = [
 const INSTAGRAM_EMBED_SCRIPT_SRC = 'https://www.instagram.com/embed.js'
 
 export function InstagramVideosSection() {
+  const sectionRef = useRef(null)
   const trackRef = useRef(null)
   const [activeIndex, setActiveIndex] = useState(0)
+  const [maxActivatedIndex, setMaxActivatedIndex] = useState(-1)
+  const [isInViewport, setIsInViewport] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
+  const [scriptReady, setScriptReady] = useState(
+    () => typeof window !== 'undefined' && Boolean(window.instgrm?.Embeds)
+  )
 
   useEffect(() => {
-    const processEmbeds = () => {
+    const section = sectionRef.current
+    if (!section) return undefined
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsInViewport(entry.isIntersecting)
+        if (entry.isIntersecting) {
+          setMaxActivatedIndex((prev) => Math.max(prev, 3))
+        }
+      },
+      { rootMargin: '300px 0px' }
+    )
+
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (maxActivatedIndex < 0) return undefined
+
+    const handleLoad = () => {
+      setScriptReady(true)
       window.instgrm?.Embeds?.process()
     }
 
     if (window.instgrm?.Embeds) {
-      processEmbeds()
+      window.instgrm.Embeds.process()
       return undefined
     }
 
@@ -42,11 +69,17 @@ export function InstagramVideosSection() {
       document.body.appendChild(script)
     }
 
-    script.addEventListener('load', processEmbeds)
+    script.addEventListener('load', handleLoad)
     return () => {
-      script.removeEventListener('load', processEmbeds)
+      script.removeEventListener('load', handleLoad)
     }
-  }, [])
+  }, [maxActivatedIndex])
+
+  useEffect(() => {
+    if (scriptReady && maxActivatedIndex >= 0) {
+      window.instgrm?.Embeds?.process()
+    }
+  }, [scriptReady, maxActivatedIndex])
 
   const getScrollTargetForChild = useCallback((track, index) => {
     const child = track.children[index]
@@ -64,6 +97,7 @@ export function InstagramVideosSection() {
       const target = Math.min(getScrollTargetForChild(track, index), maxScroll)
       track.scrollTo({ left: target, behavior: 'smooth' })
       setActiveIndex(index)
+      setMaxActivatedIndex((prev) => Math.max(prev, index + 3))
     },
     [getScrollTargetForChild]
   )
@@ -118,10 +152,11 @@ export function InstagramVideosSection() {
     })
 
     setActiveIndex(closestIndex)
+    setMaxActivatedIndex((prev) => Math.max(prev, closestIndex + 3))
   }
 
   useEffect(() => {
-    if (isPaused) return undefined
+    if (!isInViewport || isPaused) return undefined
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
 
     const timer = window.setInterval(() => {
@@ -133,10 +168,11 @@ export function InstagramVideosSection() {
     }, 4000)
 
     return () => window.clearInterval(timer)
-  }, [isPaused, stepCarousel])
+  }, [isInViewport, isPaused, stepCarousel])
 
   return (
     <section
+      ref={sectionRef}
       className="relative isolate border-t border-[#f1d5ca] bg-[radial-gradient(ellipse_at_88%_12%,rgba(249,232,216,0.75)_0%,transparent_45%),radial-gradient(ellipse_at_10%_85%,rgba(248,216,230,0.55)_0%,transparent_42%),linear-gradient(180deg,#fff9fb_0%,#fff6f8_100%)] px-2.5 py-12 sm:px-6 sm:py-16 lg:px-[max(48px,calc((100vw-1168px)/2))] lg:py-20"
       id="instagram-videos"
     >
@@ -189,35 +225,50 @@ export function InstagramVideosSection() {
         >
           {instagramVideos.map((item, index) => {
             const postUrl = `https://www.instagram.com/${item.type}/${item.id}/`
+            const isActivated = index <= maxActivatedIndex
             return (
               <article
                 key={item.id}
                 className="flex w-full shrink-0 snap-start flex-col overflow-hidden rounded-[20px] border-[1.5px] border-[#d9b44a] bg-white p-1.5 shadow-[0_12px_28px_rgba(75,8,43,0.12)] sm:p-2 md:w-[calc(50%-8px)] lg:w-[calc((100%-32px)/3)]"
               >
                 <div className="min-h-[480px] w-full overflow-hidden rounded-[14px] bg-[#fdf1f6]">
-                  <blockquote
-                    className="instagram-media"
-                    data-instgrm-permalink={`${postUrl}?utm_source=ig_embed`}
-                    data-instgrm-version="14"
-                    style={{
-                      background: '#FFF',
-                      border: 0,
-                      borderRadius: '14px',
-                      margin: 0,
-                      width: '100%',
-                      minWidth: '100%',
-                      padding: 0,
-                    }}
-                  >
+                  {isActivated ? (
+                    <blockquote
+                      className="instagram-media"
+                      data-instgrm-permalink={`${postUrl}?utm_source=ig_embed`}
+                      data-instgrm-version="14"
+                      style={{
+                        background: '#FFF',
+                        border: 0,
+                        borderRadius: '14px',
+                        margin: 0,
+                        width: '100%',
+                        minWidth: '100%',
+                        padding: 0,
+                      }}
+                    >
+                      <a
+                        href={postUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex min-h-[480px] items-center justify-center p-6 text-center text-[14px] font-semibold text-[#58082f] no-underline"
+                      >
+                        Loading Instagram Video {index + 1}...
+                      </a>
+                    </blockquote>
+                  ) : (
                     <a
                       href={postUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex min-h-[480px] items-center justify-center p-6 text-center text-[14px] font-semibold text-[#58082f] no-underline"
+                      className="flex min-h-[480px] flex-col items-center justify-center gap-2 p-6 text-center text-[14px] font-semibold text-[#58082f] no-underline"
                     >
-                      Loading Instagram Video {index + 1}...
+                      <span>Instagram Video {index + 1}</span>
+                      <span className="text-[12px] font-normal text-[#9b1259]">
+                        Swipe or scroll to load
+                      </span>
                     </a>
-                  </blockquote>
+                  )}
                 </div>
                 <a
                   href={postUrl}
