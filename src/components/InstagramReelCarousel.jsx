@@ -227,6 +227,19 @@ export function InstagramReelCarousel({
                     </span>
                   </a>
                 )}
+                {item.views && (
+                  <p className="mt-2 mb-0 inline-flex items-center justify-center gap-1.5 rounded-full border border-[#d9b44a]/70 bg-[#fff7df] px-3.5 py-1.5 text-[12px] font-bold text-[#58082f]">
+                    <svg className="h-3.5 w-3.5 shrink-0 text-[#a9135d]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path
+                        d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"
+                        stroke="currentColor"
+                        strokeWidth="1.9"
+                      />
+                      <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.9" />
+                    </svg>
+                    <span>{item.views} Views</span>
+                  </p>
+                )}
                 <a
                   href={postUrl}
                   target="_blank"
