@@ -1,34 +1,34 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-const instagramVideos = [
-  { type: 'reel', id: 'DflYsmwMMhA' },
-  { type: 'reel', id: 'DfmqAdgRlCQ' },
-  { type: 'reel', id: 'DLcp4yQoEnm' },
-  { type: 'reel', id: 'Dg2sB2qsUCh' },
-  { type: 'reel', id: 'Dgu5-lroiRu' },
-  { type: 'reel', id: 'DgryyOtMxv_' },
-  { type: 'reel', id: 'DgpZyBWM1BE' },
-  { type: 'p', id: 'Dgkd04WCMPr' },
-  { type: 'reel', id: 'DgRhIX9IbVK' },
-  { type: 'reel', id: 'DgP6HXnoCIr' },
-  { type: 'reel', id: 'DgO-DJQo7Rf' },
-  { type: 'reel', id: 'Df_3rFbBFNu' },
-  { type: 'reel', id: 'DgMxVKmMzt2' },
-  { type: 'reel', id: 'DgMPUGTRufO' },
-]
+const sectionTones = {
+  light:
+    'bg-[radial-gradient(ellipse_at_88%_12%,rgba(249,232,216,0.75)_0%,transparent_45%),radial-gradient(ellipse_at_10%_85%,rgba(248,216,230,0.55)_0%,transparent_42%),linear-gradient(180deg,#fff9fb_0%,#fff6f8_100%)]',
+  blush:
+    'bg-[radial-gradient(ellipse_at_12%_10%,rgba(248,216,230,0.55)_0%,transparent_45%),#fdf1f6]',
+}
 
-const INSTAGRAM_EMBED_SCRIPT_SRC = 'https://www.instagram.com/embed.js'
-
-export function InstagramVideosSection() {
+/**
+ * Reusable viewport-lazy, auto-scrolling carousel for Instagram reels and posts.
+ */
+export function InstagramReelCarousel({
+  id,
+  eyebrow,
+  title,
+  accent,
+  subtitle,
+  items,
+  itemLabelPrefix,
+  ariaLabel,
+  tone = 'light',
+  ctaHref = null,
+  ctaLabel = null,
+}) {
   const sectionRef = useRef(null)
   const trackRef = useRef(null)
   const [activeIndex, setActiveIndex] = useState(0)
   const [maxActivatedIndex, setMaxActivatedIndex] = useState(-1)
   const [isInViewport, setIsInViewport] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
-  const [scriptReady, setScriptReady] = useState(
-    () => typeof window !== 'undefined' && Boolean(window.instgrm?.Embeds)
-  )
 
   useEffect(() => {
     const section = sectionRef.current
@@ -47,39 +47,6 @@ export function InstagramVideosSection() {
     observer.observe(section)
     return () => observer.disconnect()
   }, [])
-
-  useEffect(() => {
-    if (maxActivatedIndex < 0) return undefined
-
-    const handleLoad = () => {
-      setScriptReady(true)
-      window.instgrm?.Embeds?.process()
-    }
-
-    if (window.instgrm?.Embeds) {
-      window.instgrm.Embeds.process()
-      return undefined
-    }
-
-    let script = document.querySelector(`script[src="${INSTAGRAM_EMBED_SCRIPT_SRC}"]`)
-    if (!script) {
-      script = document.createElement('script')
-      script.src = INSTAGRAM_EMBED_SCRIPT_SRC
-      script.async = true
-      document.body.appendChild(script)
-    }
-
-    script.addEventListener('load', handleLoad)
-    return () => {
-      script.removeEventListener('load', handleLoad)
-    }
-  }, [maxActivatedIndex])
-
-  useEffect(() => {
-    if (scriptReady && maxActivatedIndex >= 0) {
-      window.instgrm?.Embeds?.process()
-    }
-  }, [scriptReady, maxActivatedIndex])
 
   const getScrollTargetForChild = useCallback((track, index) => {
     const child = track.children[index]
@@ -111,7 +78,7 @@ export function InstagramVideosSection() {
       if (direction > 0) {
         const nextIndex = activeIndex + 1
         const nextLeft = getScrollTargetForChild(track, nextIndex)
-        if (nextIndex >= instagramVideos.length || nextLeft > maxScroll + 8) {
+        if (nextIndex >= items.length || nextLeft > maxScroll + 8) {
           scrollToIndex(0)
         } else {
           scrollToIndex(nextIndex)
@@ -125,7 +92,7 @@ export function InstagramVideosSection() {
       }
 
       let lastVisibleStart = 0
-      for (let i = instagramVideos.length - 1; i >= 0; i -= 1) {
+      for (let i = items.length - 1; i >= 0; i -= 1) {
         if (getScrollTargetForChild(track, i) <= maxScroll + 8) {
           lastVisibleStart = i
           break
@@ -133,7 +100,7 @@ export function InstagramVideosSection() {
       }
       scrollToIndex(lastVisibleStart)
     },
-    [activeIndex, getScrollTargetForChild, scrollToIndex]
+    [activeIndex, getScrollTargetForChild, items.length, scrollToIndex]
   )
 
   const handleTrackScroll = () => {
@@ -173,44 +140,48 @@ export function InstagramVideosSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative isolate border-t border-[#f1d5ca] bg-[radial-gradient(ellipse_at_88%_12%,rgba(249,232,216,0.75)_0%,transparent_45%),radial-gradient(ellipse_at_10%_85%,rgba(248,216,230,0.55)_0%,transparent_42%),linear-gradient(180deg,#fff9fb_0%,#fff6f8_100%)] px-2.5 py-12 sm:px-6 sm:py-16 lg:px-[max(48px,calc((100vw-1168px)/2))] lg:py-20"
-      id="instagram-videos"
+      className={`relative isolate border-t border-[#f1d5ca] px-2.5 py-12 sm:px-6 sm:py-16 lg:px-[max(48px,calc((100vw-1168px)/2))] lg:py-20 ${sectionTones[tone]}`}
+      id={id}
     >
       <div className="relative z-10 mx-auto mb-7 max-w-[760px] text-center sm:mb-9">
         <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#d9b44a] bg-[#58082f] px-3.5 py-1.5 text-[11px] font-bold tracking-[0.12em] text-[#fff7df] uppercase shadow-[0_4px_12px_rgba(75,8,43,0.16)] sm:px-4 sm:py-2 sm:text-xs">
           <span className="h-2 w-2 rounded-full bg-[#d9b44a]" aria-hidden="true" />
-          Instagram Reels &amp; Videos
+          {eyebrow}
         </p>
         <h2 className="m-0 font-['Playfair_Display',Georgia,serif] text-[30px] leading-[1.15] font-bold tracking-[-0.015em] text-[#4b082b] sm:text-[40px] lg:text-[46px]">
-          Instagram <span className="text-[#a9135d]">Videos</span>
+          {title} <span className="text-[#a9135d]">{accent}</span>
         </h2>
         <span
           aria-hidden="true"
           className="mx-auto mt-3.5 block h-0.5 w-16 rounded-full bg-[#d9b44a]"
         />
-        <p className="mx-auto mt-4 mb-0 max-w-[560px] text-[14.5px] leading-relaxed text-[#5b3045] sm:text-base">
-          Watch bridal transformations, classroom demos and real student practice from our studio.
-        </p>
+        {subtitle && (
+          <p className="mx-auto mt-4 mb-0 max-w-[560px] text-[14.5px] leading-relaxed text-[#5b3045] sm:text-base">
+            {subtitle}
+          </p>
+        )}
 
-        <a
-          className="mt-5 inline-flex items-center justify-center gap-2.5 rounded-full border border-[#d9b44a] bg-gradient-to-r from-[#770b43] to-[#4c072b] px-5 py-2.5 text-[13.5px] font-bold text-[#fff9fb] no-underline shadow-[0_10px_24px_rgba(75,8,43,0.16)] transition-transform duration-150 hover:-translate-y-0.5 sm:text-[14.5px]"
-          href="https://www.instagram.com/pragati_makeup_studio/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <svg className="h-[18px] w-[18px] shrink-0 text-[#f7e6ad]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="currentColor" strokeWidth="1.8" />
-            <circle cx="12" cy="12" r="4.2" stroke="currentColor" strokeWidth="1.8" />
-            <circle cx="17.3" cy="6.7" r="1.15" fill="currentColor" />
-          </svg>
-          <span>Follow @pragati_makeup_studio</span>
-        </a>
+        {ctaHref && ctaLabel && (
+          <a
+            className="mt-5 inline-flex items-center justify-center gap-2.5 rounded-full border border-[#d9b44a] bg-gradient-to-r from-[#770b43] to-[#4c072b] px-5 py-2.5 text-[13.5px] font-bold text-[#fff9fb] no-underline shadow-[0_10px_24px_rgba(75,8,43,0.16)] transition-transform duration-150 hover:-translate-y-0.5 sm:text-[14.5px]"
+            href={ctaHref}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <svg className="h-[18px] w-[18px] shrink-0 text-[#f7e6ad]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="currentColor" strokeWidth="1.8" />
+              <circle cx="12" cy="12" r="4.2" stroke="currentColor" strokeWidth="1.8" />
+              <circle cx="17.3" cy="6.7" r="1.15" fill="currentColor" />
+            </svg>
+            <span>{ctaLabel}</span>
+          </a>
+        )}
       </div>
 
       <div
         className="relative z-10 mx-auto max-w-[1168px]"
         aria-roledescription="carousel"
-        aria-label="Instagram studio videos"
+        aria-label={ariaLabel}
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
         onFocus={() => setIsPaused(true)}
@@ -223,53 +194,39 @@ export function InstagramVideosSection() {
           onScroll={handleTrackScroll}
           className="flex snap-x items-start gap-4 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {instagramVideos.map((item, index) => {
+          {items.map((item, index) => {
             const postUrl = `https://www.instagram.com/${item.type}/${item.id}/`
+            const embedUrl = `${postUrl}embed/`
             const isActivated = index <= maxActivatedIndex
             return (
               <article
                 key={item.id}
                 className="flex w-full shrink-0 snap-start flex-col overflow-hidden rounded-[20px] border-[1.5px] border-[#d9b44a] bg-white p-1.5 shadow-[0_12px_28px_rgba(75,8,43,0.12)] sm:p-2 md:w-[calc(50%-8px)] lg:w-[calc((100%-32px)/3)]"
               >
-                <div className="min-h-[480px] w-full overflow-hidden rounded-[14px] bg-[#fdf1f6]">
-                  {isActivated ? (
-                    <blockquote
-                      className="instagram-media"
-                      data-instgrm-permalink={`${postUrl}?utm_source=ig_embed`}
-                      data-instgrm-version="14"
-                      style={{
-                        background: '#FFF',
-                        border: 0,
-                        borderRadius: '14px',
-                        margin: 0,
-                        width: '100%',
-                        minWidth: '100%',
-                        padding: 0,
-                      }}
-                    >
-                      <a
-                        href={postUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex min-h-[480px] items-center justify-center p-6 text-center text-[14px] font-semibold text-[#58082f] no-underline"
-                      >
-                        Loading Instagram Video {index + 1}...
-                      </a>
-                    </blockquote>
-                  ) : (
-                    <a
-                      href={postUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex min-h-[480px] flex-col items-center justify-center gap-2 p-6 text-center text-[14px] font-semibold text-[#58082f] no-underline"
-                    >
-                      <span>Instagram Video {index + 1}</span>
-                      <span className="text-[12px] font-normal text-[#9b1259]">
-                        Swipe or scroll to load
-                      </span>
-                    </a>
-                  )}
-                </div>
+                {isActivated ? (
+                  <iframe
+                    src={embedUrl}
+                    title={`${itemLabelPrefix} ${index + 1}`}
+                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                    allowFullScreen
+                    scrolling="no"
+                    className="block h-[530px] w-full rounded-[14px] border-0 bg-[#fdf1f6] sm:h-[560px]"
+                  />
+                ) : (
+                  <a
+                    href={postUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex h-[530px] w-full flex-col items-center justify-center gap-2 rounded-[14px] bg-[#fdf1f6] p-6 text-center text-[14px] font-semibold text-[#58082f] no-underline sm:h-[560px]"
+                  >
+                    <span>
+                      {itemLabelPrefix} {index + 1}
+                    </span>
+                    <span className="text-[12px] font-normal text-[#9b1259]">
+                      Swipe or scroll to load
+                    </span>
+                  </a>
+                )}
                 <a
                   href={postUrl}
                   target="_blank"
